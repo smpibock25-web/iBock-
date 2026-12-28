@@ -1,4 +1,4 @@
-name: Build iBock AI Mouse Lava APK
+name: Build iBock AI Mouse Lava APK & AAB
 
 on:
   workflow_dispatch:
@@ -20,18 +20,39 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK licenses & install Platform 34
+      - name: Configure pre-installed Android SDK & install Platform 36
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$SDK_DIR" ]; then
+            echo "ERROR: Android SDK directory not found at $SDK_DIR"
+            exit 1
+          fi
+          echo "Using Android SDK at: $SDK_DIR"
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "sdk.dir=$SDK_DIR" > android/local.properties
+
+          SDKMANAGER=""
+          if [ -x "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" ]; then
+            SDKMANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+          else
+            SDKMANAGER="$(find "$SDK_DIR/cmdline-tools" -maxdepth 3 -name sdkmanager -type f 2>/dev/null | head -n 1 || true)"
+          fi
+
+          if [ -z "$SDKMANAGER" ]; then
+            echo "ERROR: sdkmanager not found inside $SDK_DIR/cmdline-tools"
+            ls -la "$SDK_DIR"
+            exit 1
+          fi
+
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses > /dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Verify required Android project files
         working-directory: android
@@ -47,26 +68,36 @@ jobs:
           test -f app/src/main/java/ai/ibock/mouselava/AppLauncher.kt
           ls -la app/src/main/res/mipmap-anydpi-v26
 
-      - name: Set up Gradle 8.7
+      - name: Set up Gradle 8.11.1
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.11.1'
 
-      - name: Build Debug APK
+      - name: Build Debug APK & Release AAB (Google Play)
         working-directory: android
-        run: gradle --no-daemon assembleDebug --stacktrace
+        run: gradle --no-daemon assembleDebug bundleRelease --stacktrace
 
-      - name: Verify generated APK artifact
+      - name: Verify generated APK & AAB artifacts
         run: |
           APK_PATH="android/app/build/outputs/apk/debug/app-debug.apk"
+          AAB_PATH="android/app/build/outputs/bundle/release/app-release.aab"
           test -s "$APK_PATH"
-          ls -lh "$APK_PATH"
-          sha256sum "$APK_PATH"
+          test -s "$AAB_PATH"
+          ls -lh "$APK_PATH" "$AAB_PATH"
+          sha256sum "$APK_PATH" "$AAB_PATH"
 
       - name: Upload Mouse Lava Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: iBock-AI-Mouse-Lava-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Mouse Lava Google Play AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iBock-AI-Mouse-Lava-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 30

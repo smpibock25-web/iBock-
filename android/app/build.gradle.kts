@@ -10,14 +10,14 @@ val serverUrlProp: String = (project.findProperty("ibock.serverUrl") as String?)
 
 android {
     namespace = "ai.ibock.mouselava"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "ai.ibock.mouselava"
         minSdk = 26
-        targetSdk = 34
-        versionCode = 3
-        versionName = "3.0.0"
+        targetSdk = 36
+        versionCode = 4
+        versionName = "3.1.0"
 
         buildConfigField("String", "IBOCK_SERVER_URL", "\"$serverUrlProp\"")
     }

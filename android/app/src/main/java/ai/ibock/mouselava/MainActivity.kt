@@ -22,6 +22,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 
@@ -127,7 +128,7 @@ class MainActivity : AppCompatActivity() {
 
         accessibilityBtn = makeBarButton(getString(R.string.btn_enable_accessibility), "#FF5A1F").apply {
             setOnClickListener {
-                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                showAccessibilityDisclosureDialog()
             }
         }
 
@@ -143,20 +144,39 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        val spacer = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT,
-            dp(34)
-        ).apply { marginStart = dp(6) }
+        val privacyBtn = makeBarButton(getString(R.string.btn_privacy), "#231E1B").apply {
+            setOnClickListener {
+                webView.loadUrl("${serverUrl.trimEnd('/')}/privacy.html")
+            }
+        }
 
         bar.addView(statusLabel)
-        bar.addView(accessibilityBtn, spacer)
+        bar.addView(accessibilityBtn, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            dp(34)
+        ).apply { marginStart = dp(6) })
         bar.addView(cursorToggleBtn, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            dp(34)
+        ).apply { marginStart = dp(6) })
+        bar.addView(privacyBtn, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT,
             dp(34)
         ).apply { marginStart = dp(6) })
 
         refreshNativeStatus()
         return bar
+    }
+
+    private fun showAccessibilityDisclosureDialog() {
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.disclosure_title))
+            .setMessage(getString(R.string.disclosure_message))
+            .setPositiveButton(getString(R.string.disclosure_agree)) { _, _ ->
+                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            }
+            .setNegativeButton(getString(R.string.disclosure_cancel), null)
+            .show()
     }
 
     private fun makeBarButton(label: String, bgHex: String): Button {

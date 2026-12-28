@@ -8,4 +8,9 @@
     <string name="btn_enable_accessibility">تفعيل الصلاحية</string>
     <string name="btn_toggle_cursor_on">إظهار الماوس</string>
     <string name="btn_toggle_cursor_off">إخفاء الماوس</string>
+    <string name="btn_privacy">الخصوصية</string>
+    <string name="disclosure_title">إفصاح مهم حول خدمة إمكانية الوصول</string>
+    <string name="disclosure_message">يستخدم تطبيق iBock AI — Mouse Lava خدمة إمكانية الوصول (AccessibilityService) بشكل اختياري فقط لإظهار مؤشر Mouse Lava على الشاشة وتنفيذ التحريك والضغط والتنقل بين التطبيقات بعد موافقتك على كل أمر.\n\n• نحن لا نقرأ كلمات المرور أو الرسائل الخاصة أو بيانات الأطفال الشخصية.\n• لا نعرض إعلانات ولا نبيع أو نشارك أي بيانات.\n• يمكنك إيقاف الخدمة وإخفاء المؤشر في أي وقت.\n\nملاحظة للأهل: ننصح بإشراف ولي الأمر قبل تفعيل هذا الإذن.</string>
+    <string name="disclosure_agree">أوافق وأفتح الإعدادات</string>
+    <string name="disclosure_cancel">إلغاء</string>
 </resources>

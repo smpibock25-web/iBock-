@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Cpu, Download, Info, Smartphone, Wifi, WifiOff } from 'lucide-react';
+import { Check, Cpu, Download, Info, Shield, Smartphone, Wifi, WifiOff } from 'lucide-react';
 import type { ModelInfo } from '../types';
 
 interface AppAndModelsPanelProps {
@@ -82,6 +82,15 @@ export function AppAndModelsPanel({
             >
               <Download className="h-4 w-4" />
               <span>تحميل مشروع Android Kotlin الكامل (ZIP)</span>
+            </a>
+
+            <a
+              href="/privacy.html"
+              data-ml-label="سياسة الخصوصية وحماية الأطفال"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#FFDEBE]/15 bg-[#141210] px-5 py-3 text-sm font-medium text-[#E5DCD3] transition hover:border-[#FFB020]/50 hover:text-[#FFB020]"
+            >
+              <Shield className="h-4 w-4 text-[#FFB020]" />
+              <span>سياسة الخصوصية وحماية الأطفال</span>
             </a>
           </div>
 
