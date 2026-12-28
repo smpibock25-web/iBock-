@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">iBock AI — Mouse Lava</string>
+    <string name="accessibility_label">Mouse Lava — مؤشر وتحكم النظام</string>
+    <string name="accessibility_description">يسمح لنظام Mouse Lava بعرض مؤشر ماوس بركاني متحرك على شاشة الهاتف خارج التطبيق وتنفيذ الحركة والضغط والتنقل بين التطبيقات فقط بعد موافقتك الصريحة داخل التطبيق.</string>
+    <string name="status_active">إمكانية الوصول: مفعّل</string>
+    <string name="status_inactive">إمكانية الوصول: غير مفعّل</string>
+    <string name="btn_enable_accessibility">تفعيل الصلاحية</string>
+    <string name="btn_toggle_cursor_on">إظهار الماوس</string>
+    <string name="btn_toggle_cursor_off">إخفاء الماوس</string>
+</resources>

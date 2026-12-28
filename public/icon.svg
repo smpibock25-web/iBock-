@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0B0A09" />
+  <rect x="28" y="28" width="456" height="456" rx="90" fill="#161311" stroke="#2D241E" stroke-width="4" />
+  <g transform="translate(256, 268)">
+    <!-- Left ear -->
+    <path d="M-42 -58 L-128 -148 L-144 -68 L-76 -6 Z" fill="#211C19" stroke="#FF5A1F" stroke-width="6" stroke-linejoin="round" />
+    <path d="M-64 -52 L-112 -112 L-118 -64 Z" fill="#FF5A1F" opacity="0.88" />
+    <!-- Right ear -->
+    <path d="M42 -58 L128 -148 L144 -68 L76 -6 Z" fill="#211C19" stroke="#FF5A1F" stroke-width="6" stroke-linejoin="round" />
+    <path d="M64 -52 L112 -112 L118 -64 Z" fill="#FF5A1F" opacity="0.88" />
+    <!-- Head -->
+    <path d="M0 -84 L78 -36 L92 38 L0 124 L-92 38 L-78 -36 Z" fill="#1B1715" stroke="#3D3129" stroke-width="5" stroke-linejoin="round" />
+    <!-- Lava crack veins -->
+    <path d="M0 -84 L0 -26 L-28 8 M0 -26 L30 10 M-58 -24 L-38 2 M58 -24 L38 2" stroke="#FFB020" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Glowing eyes -->
+    <path d="M-58 6 L-18 20 L-28 42 L-64 26 Z" fill="#FFB020" />
+    <path d="M58 6 L18 20 L28 42 L64 26 Z" fill="#FFB020" />
+    <!-- Nose ember -->
+    <path d="M0 94 L16 112 L0 124 L-16 112 Z" fill="#FF5A1F" />
+  </g>
+</svg>

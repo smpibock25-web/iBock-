@@ -1,0 +1,72 @@
+name: Build iBock AI Mouse Lava APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-android-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses & install Platform 34
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Verify required Android project files
+        working-directory: android
+        run: |
+          test -f settings.gradle.kts
+          test -f build.gradle.kts
+          test -f gradle.properties
+          test -f app/build.gradle.kts
+          test -f app/src/main/AndroidManifest.xml
+          test -f app/src/main/java/ai/ibock/mouselava/MainActivity.kt
+          test -f app/src/main/java/ai/ibock/mouselava/MouseLavaBridge.kt
+          test -f app/src/main/java/ai/ibock/mouselava/MouseLavaAccessibilityService.kt
+          test -f app/src/main/java/ai/ibock/mouselava/AppLauncher.kt
+          ls -la app/src/main/res/mipmap-anydpi-v26
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        working-directory: android
+        run: gradle --no-daemon assembleDebug --stacktrace
+
+      - name: Verify generated APK artifact
+        run: |
+          APK_PATH="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK_PATH"
+          ls -lh "$APK_PATH"
+          sha256sum "$APK_PATH"
+
+      - name: Upload Mouse Lava Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iBock-AI-Mouse-Lava-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,6 @@
+{
+  "name": "iBock AI — Mouse Lava",
+  "description": "مساعد ذكاء اصطناعي ثلاثي الأبعاد بشخصية Mouse Lava من اللافا والصخور البركانية يتحدث باللهجة العراقية مع محادثة صوتية مستمرة، وضع لعب مساعد، محرك مهام، وقراءة الملفات.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

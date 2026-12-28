@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MouseLava" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#FF5A1F</item>
+        <item name="colorSecondary">#FFB020</item>
+        <item name="android:windowBackground">#0B0A09</item>
+        <item name="android:statusBarColor">#0B0A09</item>
+        <item name="android:navigationBarColor">#0B0A09</item>
+        <item name="android:textColorPrimary">#F7F2ED</item>
+    </style>
+</resources>
